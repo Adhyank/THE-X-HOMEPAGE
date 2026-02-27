@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE X · Student Hub</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .lockscreen {
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1506701160839-34cfdecaf53c?w=1920&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1rem 1.5rem 1rem;
+      color: white;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      transition: background-image 0.3s ease, color 0.2s;
+    }
+
+    .lockscreen::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(2px);
+      z-index: 0;
+      transition: background 0.3s;
+    }
+
+    /* light mode */
+    .lockscreen.light-mode {
+      background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3b2?w=1920&auto=format&fit=crop');
+      color: #1e1e1e;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .lockscreen.light-mode::before {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .lockscreen.light-mode .glass-pill,
+    .lockscreen.light-mode .bottom-panel,
+    .lockscreen.light-mode .about-button,
+    .lockscreen.light-mode .timer-controls input,
+    .lockscreen.light-mode .timer-controls button,
+    .lockscreen.light-mode #timerDisplay,
+    .lockscreen.light-mode #stopwatchDisplay,
+    .lockscreen.light-mode .ai-icon,
+    .lockscreen.light-mode .custom-icon,
+    .lockscreen.light-mode .search-form input,
+    .lockscreen.light-mode .search-form button,
+    .lockscreen.light-mode #themeToggle,
+    .lockscreen.light-mode .add-custom-btn,
+    .lockscreen.light-mode .left-tools button,
+    .lockscreen.light-mode .todo-panel,
+    .lockscreen.light-mode .calculator-panel,
+    .lockscreen.light-mode .tab-buttons button,
+    .lockscreen.light-mode .calc-toggle-btn {
+      color: #111;
+      border-color: rgba(0, 0, 0, 0.2);
+      text-shadow: none;
+    }
+
+    .lockscreen.light-mode .glass-pill {
+      background: rgba(245, 245, 245, 0.5);
+    }
+
+    .lockscreen.light-mode .bottom-panel,
+    .lockscreen.light-mode .todo-panel,
+    .lockscreen.light-mode .calculator-panel {
+      background: rgba(240, 240, 240, 0.4);
+    }
+
+    .lockscreen.light-mode .about-button {
+      background: rgba(240, 240, 240, 0.4);
+    }
+
+    .lockscreen.light-mode .timer-controls input,
+    .lockscreen.light-mode .search-form input,
+    .lockscreen.light-mode .todo-panel input {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      color: #000;
+    }
+
+    .lockscreen.light-mode .timer-controls button,
+    .lockscreen.light-mode .search-form button,
+    .lockscreen.light-mode .add-custom-btn,
+    .lockscreen.light-mode .left-tools button,
+    .lockscreen.light-mode .tab-buttons button,
+    .lockscreen.light-mode .todo-panel button,
+    .lockscreen.light-mode .calculator-panel button,
+    .lockscreen.light-mode .calc-toggle-btn {
+      background: rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .lockscreen.light-mode .timer-controls button:hover,
+    .lockscreen.light-mode .search-form button:hover,
+    .lockscreen.light-mode .add-custom-btn:hover,
+    .lockscreen.light-mode .left-tools button:hover,
+    .lockscreen.light-mode .tab-buttons button:hover,
+    .lockscreen.light-mode .todo-panel button:hover,
+    .lockscreen.light-mode .calculator-panel button:hover,
+    .lockscreen.light-mode .calc-toggle-btn:hover {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .lockscreen.light-mode #timerDisplay,
+    .lockscreen.light-mode #stopwatchDisplay {
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .lockscreen.light-mode .ai-icon,
+    .lockscreen.light-mode .custom-icon {
+      background: rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .lockscreen.light-mode .ai-icon:hover,
+    .lockscreen.light-mode .custom-icon:hover {
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .lockscreen.light-mode .about-button {
+      background: rgba(0, 0, 0, 0.08);
+      color: #111;
+    }
+
+    /* top bar layout */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.3rem 0.8rem;
+      z-index: 10;
+      position: relative;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .glass-pill {
+      background: rgba(20, 20, 20, 0.35);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      padding: 0.3rem 0.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    /* left search + custom bg */
+    .left-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .search-form input {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      width: 170px;
+      outline: none;
+      backdrop-filter: blur(5px);
+    }
+    .search-form input:focus {
+      border-color: rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .search-form button {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      border-radius: 40px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    /* custom background button */
+    .custom-bg-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .custom-bg-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+    #bgFileInput {
+      display: none;
+    }
+
+    /* right side container (vertical stack) */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 240px;
+    }
+
+    /* first row: AI shortcuts + theme toggle */
+    .ai-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.2rem;
+    }
+    .lockscreen.light-mode .ai-row {
+      border-bottom-color: rgba(0,0,0,0.2);
+    }
+
+    .ai-shortcuts {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .ai-icon {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.25rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: background 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    #themeToggle {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: inherit;
+      border-radius: 40px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    /* second row: custom shortcuts + add button */
+    .custom-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .custom-shortcuts {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .custom-icon {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.25rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: background 0.2s;
+      backdrop-filter: blur(4px);
+      position: relative;
+    }
+
+    .custom-icon .remove-custom {
+      margin-left: 0.3rem;
+      font-size: 0.7rem;
+      opacity: 0.7;
+      cursor: pointer;
+      color: inherit;
+    }
+    .custom-icon .remove-custom:hover {
+      opacity: 1;
+      color: #ff6b6b;
+    }
+
+    .add-custom-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      border-radius: 40px;
+      padding: 0.25rem 0.9rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background 0.2s;
+    }
+
+    /* left side tools (Keep & Todo) */
+    .left-tools {
+      position: absolute;
+      left: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      z-index: 20;
+    }
+    .left-tools button {
+      background: rgba(34, 34, 34, 0.25);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 40px;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 110px;
+    }
+    .left-tools button:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Todo panel */
+    .todo-panel {
+      position: absolute;
+      left: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%) translateX(0);
+      background: rgba(34, 34, 34, 0.4);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      padding: 1.5rem;
+      width: 280px;
+      color: white;
+      z-index: 25;
+      display: none;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .todo-panel.show {
+      display: block;
+    }
+    .todo-panel h3 {
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .todo-panel .close-todo {
+      cursor: pointer;
+      font-size: 1.2rem;
+      opacity: 0.7;
+    }
+    .todo-panel .close-todo:hover {
+      opacity: 1;
+    }
+    .todo-input-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .todo-input-group input {
+      flex: 1;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      color: white;
+      outline: none;
+    }
+    .todo-input-group button {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      color: white;
+      cursor: pointer;
+    }
+    #todoList {
+      list-style: none;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    #todoList li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    #todoList li input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    #todoList li span {
+      flex: 1;
+    }
+    #todoList li span.completed {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    #todoList li button {
+      background: none;
+      border: none;
+      color: #ff6b6b;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* ---------- CALCULATOR (toggle button + panel) ---------- */
+    /* toggle button attached to right edge */
+    .calc-toggle-btn {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(34, 34, 34, 0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-right: none;
+      border-radius: 40px 0 0 40px;
+      padding: 0.8rem 0.6rem 0.8rem 0.8rem;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 30;
+      transition: background 0.2s;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+    }
+    .calc-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* calculator panel - hidden by default */
+    .calculator-panel {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(34, 34, 34, 0.4);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px 0 0 30px;
+      padding: 1rem;
+      width: 240px;
+      color: white;
+      z-index: 25;
+      box-shadow: -10px 10px 30px rgba(0,0,0,0.5);
+      transition: right 0.3s ease;
+      right: -300px; /* hidden off-screen */
+    }
+    .calculator-panel.show {
+      right: 0; /* slide in */
+    }
+    .calculator-panel h4 {
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    #calcDisplay {
+      width: 100%;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      color: white;
+      font-size: 1.2rem;
+      text-align: right;
+      margin-bottom: 0.8rem;
+      outline: none;
+    }
+    .calc-buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.3rem;
+    }
+    .calc-buttons button {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 40px;
+      padding: 0.4rem;
+      color: white;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .calc-buttons button:hover {
+      background: rgba(255,255,255,0.25);
+    }
+    #calcClear {
+      grid-column: span 5;
+      background: rgba(255,100,100,0.3);
+    }
+
+    /* clock */
+    .time-container {
+      text-align: center;
+      margin-top: 30vh;
+      z-index: 5;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .time {
+      font-size: 7.5rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -3px;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0,0,0,0.7);
+    }
+
+    .lockscreen.light-mode .time {
+      text-shadow: 0 6px 20px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255,255,255,0.6);
+    }
+
+    .date {
+      font-size: 1.8rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-top: 0.5rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    /* bottom panel */
+    .bottom-panel {
+      width: 100%;
+      max-width: 750px;
+      background: rgba(34, 34, 34, 0.25);
+      backdrop-filter: blur(18px) saturate(180%);
+      border-radius: 50px;
+      padding: 1.2rem 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      z-index: 5;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .tab-buttons button {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      border-radius: 40px;
+      padding: 0.4rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .tab-buttons button.active {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .timer-controls, .stopwatch-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+    }
+    .stopwatch-controls {
+      display: none;
+    }
+    .timer-controls input {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      width: 90px;
+      text-align: center;
+      outline: none;
+      backdrop-filter: blur(8px);
+    }
+    .timer-controls button, .stopwatch-controls button {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      min-width: 100px;
+    }
+    #timerDisplay, #stopwatchDisplay {
+      font-size: 2rem;
+      font-weight: 300;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.4rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      min-width: 140px;
+      text-align: center;
+    }
+
+    /* about button */
+    .about-button {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(34, 34, 34, 0.25);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      background: rgba(30, 30, 30, 0.85);
+      backdrop-filter: blur(25px);
+      border-radius: 28px;
+      padding: 2.5rem 3rem;
+      max-width: 400px;
+      width: 80%;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .left-tools {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 1rem;
+        width: 100%;
+      }
+      .time-container { margin-top: 15vh; }
+      .calc-toggle-btn { top: 60%; }
+      .calculator-panel { top: 60%; }
+    }
+    @media (max-width: 650px) {
+      .time { font-size: 5rem; }
+      .date { font-size: 1.4rem; }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lockscreen" id="lockscreen">
+    <!-- top bar -->
+    <div class="top-bar">
+      <!-- left group: search + custom bg -->
+      <div class="left-group">
+        <div class="glass-pill">
+          <form class="search-form" action="https://www.google.com/search" method="get" target="_blank">
+            <input type="text" name="q" placeholder="Google search...">
+            <button type="submit"><i class="fas fa-search"></i> Go</button>
+          </form>
+        </div>
+        <div class="glass-pill">
+          <button class="custom-bg-btn" id="customBgBtn"><i class="fas fa-image"></i> Custom BG</button>
+          <input type="file" id="bgFileInput" accept="image/*">
+        </div>
+      </div>
+
+      <!-- right stack (AI + custom shortcuts) -->
+      <div class="glass-pill right-stack">
+        <div class="ai-row">
+          <div class="ai-shortcuts">
+            <a href="https://gemini.google.com/" target="_blank" class="ai-icon"><i class="fa-brands fa-google"></i> Gemini</a>
+            <a href="https://chat.openai.com/" target="_blank" class="ai-icon"><i class="fa-regular fa-comment"></i> ChatGPT</a>
+            <a href="https://chat.deepseek.com/" target="_blank" class="ai-icon"><i class="fa-solid fa-magnifying-glass"></i> DeepSeek</a>
+            <a href="https://grok.com/" target="_blank" class="ai-icon"><i class="fa-brands fa-x-twitter"></i> Grok</a>
+            <a href="https://claude.ai/" target="_blank" class="ai-icon"><i class="fa-regular fa-clover"></i> Claude</a>
+          </div>
+          <button id="themeToggle" title="Toggle light/dark mode"><i class="fas fa-moon"></i></button>
+        </div>
+        <div class="custom-row">
+          <div class="custom-shortcuts" id="customShortcutsContainer"></div>
+          <button class="add-custom-btn" id="addCustomBtn"><i class="fas fa-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- left side tools -->
+    <div class="left-tools">
+      <button id="keepBtn"><i class="fab fa-google"></i> Keep</button>
+      <button id="todoBtn"><i class="fas fa-check-circle"></i> To-Do</button>
+    </div>
+
+    <!-- Todo panel -->
+    <div class="todo-panel" id="todoPanel">
+      <h3>To-Do List <span class="close-todo" id="closeTodo"><i class="fas fa-times"></i></span></h3>
+      <div class="todo-input-group">
+        <input type="text" id="todoInput" placeholder="New task...">
+        <button id="addTodoBtn"><i class="fas fa-plus"></i></button>
+      </div>
+      <ul id="todoList"></ul>
+    </div>
+
+    <!-- Calculator toggle button (attached to right edge) -->
+    <div class="calc-toggle-btn" id="calcToggleBtn">
+      <i class="fas fa-calculator"></i>
+    </div>
+
+    <!-- Calculator panel (hidden initially) -->
+    <div class="calculator-panel" id="calculatorPanel">
+      <h4><i class="fas fa-calculator"></i> Advanced Calc</h4>
+      <input type="text" id="calcDisplay" readonly value="0">
+      <div class="calc-buttons">
+        <button>7</button><button>8</button><button>9</button><button>/</button><button>⌫</button>
+        <button>4</button><button>5</button><button>6</button><button>*</button><button>√</button>
+        <button>1</button><button>2</button><button>3</button><button>-</button><button>1/x</button>
+        <button>0</button><button>.</button><button>=</button><button>+</button><button>x²</button>
+        <button>M+</button><button>M-</button><button>MR</button><button>^</button><button>%</button>
+        <button id="calcClear">C</button>
+      </div>
+    </div>
+
+    <!-- clock -->
+    <div class="time-container">
+      <div class="time" id="time">--:--</div>
+      <div class="date" id="date">---</div>
+    </div>
+
+    <!-- bottom panel with timer/stopwatch -->
+    <div class="bottom-panel">
+      <div class="tab-buttons">
+        <button id="tabTimer" class="active">Timer</button>
+        <button id="tabStopwatch">Stopwatch</button>
+      </div>
+      <!-- Timer controls -->
+      <div class="timer-controls" id="timerControls">
+        <input type="number" id="minutes" min="0" value="5" placeholder="min">
+        <input type="number" id="seconds" min="0" max="59" value="0" placeholder="sec">
+        <button id="startTimer">Start</button>
+        <button id="resetTimer">Reset</button>
+        <div id="timerDisplay">00:00</div>
+      </div>
+      <!-- Stopwatch controls -->
+      <div class="stopwatch-controls" id="stopwatchControls">
+        <div id="stopwatchDisplay">00:00.00</div>
+        <button id="startStopwatch">Start</button>
+        <button id="resetStopwatch">Reset</button>
+        <button id="lapStopwatch">Lap</button>
+        <div class="lap-list" id="lapList"></div>
+      </div>
+    </div>
+
+    <!-- about button -->
+    <div class="about-button" id="aboutBtn">
+      <i class="fas fa-user-circle"></i> About Me
+    </div>
+
+    <!-- about modal -->
+    <div class="modal-overlay" id="aboutModal">
+      <div class="modal-content">
+        <h2><i class="fas fa-laptop"></i> THE X</h2>
+        <h3>Adhyan · Team XDeveloper</h3>
+        <p><i class="fas fa-envelope"></i> adhyankumar12@gmail.com</p>
+        <p><i class="fas fa-bug"></i> Report issues to above email</p>
+        <div class="modal-close" id="closeModalBtn">Close</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- CLOCK ----------
+      const timeEl = document.getElementById('time');
+      const dateEl = document.getElementById('date');
+      function updateClock() {
+        const now = new Date();
+        timeEl.textContent = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+        dateEl.textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // ---------- CUSTOM BACKGROUND ----------
+      const customBgBtn = document.getElementById('customBgBtn');
+      const bgFileInput = document.getElementById('bgFileInput');
+      const lockscreen = document.getElementById('lockscreen');
+      customBgBtn.addEventListener('click', () => bgFileInput.click());
+      bgFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const url = URL.createObjectURL(file);
+          lockscreen.style.backgroundImage = `url('${url}')`;
+        }
+      });
+
+      // ---------- TIMER ----------
+      const minutesInput = document.getElementById('minutes');
+      const secondsInput = document.getElementById('seconds');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const startTimerBtn = document.getElementById('startTimer');
+      const resetTimerBtn = document.getElementById('resetTimer');
+      let timerInterval = null;
+      let remainingSeconds = 0;
+      let isTimerRunning = false;
+      function formatTime(sec) {
+        return Math.floor(sec / 60).toString().padStart(2, '0') + ':' + (sec % 60).toString().padStart(2, '0');
+      }
+      function refreshTimerDisplay() { timerDisplay.textContent = formatTime(remainingSeconds); }
+      function stopTimer() {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        isTimerRunning = false; startTimerBtn.textContent = 'Start';
+      }
+      function syncFromInputs() {
+        let mins = parseInt(minutesInput.value, 10) || 0;
+        let secs = parseInt(secondsInput.value, 10) || 0;
+        if (mins < 0) mins = 0;
+        if (secs < 0) secs = 0;
+        if (secs > 59) secs = 59;
+        minutesInput.value = mins;
+        secondsInput.value = secs;
+        remainingSeconds = mins * 60 + secs;
+        refreshTimerDisplay();
+      }
+      function resetTimerToInputs() { stopTimer(); syncFromInputs(); }
+      function startTimerCountdown() {
+        if (remainingSeconds <= 0) { syncFromInputs(); if (remainingSeconds <= 0) return; }
+        if (isTimerRunning) { stopTimer(); } 
+        else {
+          isTimerRunning = true; startTimerBtn.textContent = 'Pause';
+          timerInterval = setInterval(() => {
+            if (remainingSeconds <= 0) { stopTimer(); timerDisplay.textContent = 'TIME’S UP!'; return; }
+            remainingSeconds--; refreshTimerDisplay();
+          }, 1000);
+        }
+      }
+      startTimerBtn.addEventListener('click', () => {
+        if (timerDisplay.textContent === 'TIME’S UP!' && !isTimerRunning) syncFromInputs();
+        startTimerCountdown();
+      });
+      resetTimerBtn.addEventListener('click', resetTimerToInputs);
+      minutesInput.addEventListener('input', () => !isTimerRunning && syncFromInputs());
+      secondsInput.addEventListener('input', () => !isTimerRunning && syncFromInputs());
+      syncFromInputs();
+
+      // ---------- STOPWATCH ----------
+      const stopwatchDisplay = document.getElementById('stopwatchDisplay');
+      const startStopwatchBtn = document.getElementById('startStopwatch');
+      const resetStopwatchBtn = document.getElementById('resetStopwatch');
+      const lapStopwatchBtn = document.getElementById('lapStopwatch');
+      const lapList = document.getElementById('lapList');
+      let stopwatchInterval = null;
+      let stopwatchTime = 0;
+      let isStopwatchRunning = false;
+      function formatStopwatch(time) {
+        let minutes = Math.floor(time / 6000);
+        let seconds = Math.floor((time % 6000) / 100);
+        let hundredths = time % 100;
+        return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${hundredths.toString().padStart(2, '0')}`;
+      }
+      startStopwatchBtn.addEventListener('click', () => {
+        if (isStopwatchRunning) {
+          clearInterval(stopwatchInterval);
+          isStopwatchRunning = false;
+          startStopwatchBtn.textContent = 'Start';
+        } else {
+          isStopwatchRunning = true;
+          startStopwatchBtn.textContent = 'Pause';
+          const startTime = Date.now() - stopwatchTime * 10;
+          stopwatchInterval = setInterval(() => {
+            stopwatchTime = Math.floor((Date.now() - startTime) / 10);
+            stopwatchDisplay.textContent = formatStopwatch(stopwatchTime);
+          }, 10);
+        }
+      });
+      resetStopwatchBtn.addEventListener('click', () => {
+        clearInterval(stopwatchInterval);
+        isStopwatchRunning = false;
+        startStopwatchBtn.textContent = 'Start';
+        stopwatchTime = 0;
+        stopwatchDisplay.textContent = formatStopwatch(0);
+        lapList.innerHTML = '';
+      });
+      lapStopwatchBtn.addEventListener('click', () => {
+        if (isStopwatchRunning || stopwatchTime > 0) {
+          const lapItem = document.createElement('div');
+          lapItem.textContent = formatStopwatch(stopwatchTime);
+          lapList.appendChild(lapItem);
+        }
+      });
+
+      // ---------- TAB SWITCHING ----------
+      const tabTimer = document.getElementById('tabTimer');
+      const tabStopwatch = document.getElementById('tabStopwatch');
+      const timerControls = document.getElementById('timerControls');
+      const stopwatchControls = document.getElementById('stopwatchControls');
+      tabTimer.addEventListener('click', () => {
+        tabTimer.classList.add('active');
+        tabStopwatch.classList.remove('active');
+        timerControls.style.display = 'flex';
+        stopwatchControls.style.display = 'none';
+      });
+      tabStopwatch.addEventListener('click', () => {
+        tabStopwatch.classList.add('active');
+        tabTimer.classList.remove('active');
+        timerControls.style.display = 'none';
+        stopwatchControls.style.display = 'flex';
+      });
+
+      // ---------- LIGHT/DARK MODE ----------
+      const themeToggle = document.getElementById('themeToggle');
+      const icon = themeToggle.querySelector('i');
+      themeToggle.addEventListener('click', () => {
+        lockscreen.classList.toggle('light-mode');
+        if (lockscreen.classList.contains('light-mode')) {
+          icon.classList.remove('fa-moon');
+          icon.classList.add('fa-sun');
+        } else {
+          icon.classList.remove('fa-sun');
+          icon.classList.add('fa-moon');
+        }
+      });
+
+      // ---------- CUSTOM SHORTCUTS ----------
+      const STORAGE_KEY = 'customShortcuts';
+      const customContainer = document.getElementById('customShortcutsContainer');
+      const addCustomBtn = document.getElementById('addCustomBtn');
+      let customShortcuts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      function renderCustomShortcuts() {
+        customContainer.innerHTML = '';
+        customShortcuts.forEach((item, index) => {
+          const link = document.createElement('a');
+          link.href = item.url;
+          link.target = '_blank';
+          link.className = 'custom-icon';
+          link.innerHTML = `<i class="fas fa-globe"></i> ${item.name} <span class="remove-custom" data-index="${index}"><i class="fas fa-times"></i></span>`;
+          customContainer.appendChild(link);
+        });
+        document.querySelectorAll('.remove-custom').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const index = btn.dataset.index;
+            if (index !== undefined) {
+              customShortcuts.splice(index, 1);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(customShortcuts));
+              renderCustomShortcuts();
+            }
+          });
+        });
+      }
+      addCustomBtn.addEventListener('click', () => {
+        const name = prompt('Enter shortcut name (e.g., "My School")');
+        if (!name) return;
+        let url = prompt('Enter full URL (include https://)');
+        if (!url) return;
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          url = 'https://' + url;
+        }
+        customShortcuts.push({ name, url });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customShortcuts));
+        renderCustomShortcuts();
+      });
+      renderCustomShortcuts();
+
+      // ---------- ABOUT MODAL ----------
+      const aboutBtn = document.getElementById('aboutBtn');
+      const aboutModal = document.getElementById('aboutModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      aboutBtn.addEventListener('click', () => aboutModal.classList.add('show'));
+      closeModalBtn.addEventListener('click', () => aboutModal.classList.remove('show'));
+      aboutModal.addEventListener('click', (e) => { if (e.target === aboutModal) aboutModal.classList.remove('show'); });
+
+      // ---------- GOOGLE KEEP ----------
+      document.getElementById('keepBtn').addEventListener('click', () => {
+        window.open('https://keep.google.com', '_blank');
+      });
+
+      // ---------- TO-DO LIST ----------
+      const todoPanel = document.getElementById('todoPanel');
+      const todoBtn = document.getElementById('todoBtn');
+      const closeTodo = document.getElementById('closeTodo');
+      const todoInput = document.getElementById('todoInput');
+      const addTodoBtn = document.getElementById('addTodoBtn');
+      const todoList = document.getElementById('todoList');
+      let todos = JSON.parse(localStorage.getItem('todos')) || [];
+      function renderTodos() {
+        todoList.innerHTML = '';
+        todos.forEach((todo, index) => {
+          const li = document.createElement('li');
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = todo.completed;
+          checkbox.addEventListener('change', () => {
+            todo.completed = checkbox.checked;
+            localStorage.setItem('todos', JSON.stringify(todos));
+            renderTodos();
+          });
+          const span = document.createElement('span');
+          span.textContent = todo.text;
+          if (todo.completed) span.classList.add('completed');
+          const delBtn = document.createElement('button');
+          delBtn.innerHTML = '<i class="fas fa-trash"></i>';
+          delBtn.addEventListener('click', () => {
+            todos.splice(index, 1);
+            localStorage.setItem('todos', JSON.stringify(todos));
+            renderTodos();
+          });
+          li.appendChild(checkbox);
+          li.appendChild(span);
+          li.appendChild(delBtn);
+          todoList.appendChild(li);
+        });
+      }
+      renderTodos();
+      todoBtn.addEventListener('click', () => todoPanel.classList.add('show'));
+      closeTodo.addEventListener('click', () => todoPanel.classList.remove('show'));
+      addTodoBtn.addEventListener('click', () => {
+        const text = todoInput.value.trim();
+        if (text) {
+          todos.push({ text, completed: false });
+          localStorage.setItem('todos', JSON.stringify(todos));
+          renderTodos();
+          todoInput.value = '';
+        }
+      });
+
+      // ---------- CALCULATOR TOGGLE ----------
+      const calcToggleBtn = document.getElementById('calcToggleBtn');
+      const calculatorPanel = document.getElementById('calculatorPanel');
+      calcToggleBtn.addEventListener('click', () => {
+        calculatorPanel.classList.toggle('show');
+      });
+
+      // ---------- ADVANCED CALCULATOR ----------
+      const calcDisplay = document.getElementById('calcDisplay');
+      let calcValue = '0';
+      let calcOperator = null;
+      let calcFirstOperand = null;
+      let waitingForSecond = false;
+      let memory = 0;
+      document.querySelectorAll('.calc-buttons button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.textContent;
+          if (text === 'C') {
+            calcValue = '0';
+            calcOperator = null;
+            calcFirstOperand = null;
+            waitingForSecond = false;
+          } else if (text === '⌫') {
+            calcValue = calcValue.length > 1 ? calcValue.slice(0, -1) : '0';
+          } else if (text === 'M+') {
+            memory += parseFloat(calcValue);
+          } else if (text === 'M-') {
+            memory -= parseFloat(calcValue);
+          } else if (text === 'MR') {
+            calcValue = memory.toString();
+          } else if (text === '√') {
+            calcValue = Math.sqrt(parseFloat(calcValue)).toString();
+          } else if (text === '1/x') {
+            calcValue = (1 / parseFloat(calcValue)).toString();
+          } else if (text === 'x²') {
+            calcValue = (parseFloat(calcValue) ** 2).toString();
+          } else if (text === '%') {
+            calcValue = (parseFloat(calcValue) / 100).toString();
+          } else if (text === '^') {
+            // power operator
+            if (calcOperator && !waitingForSecond) {
+              // compute previous operation if any
+              const second = parseFloat(calcValue);
+              let result;
+              switch (calcOperator) {
+                case '+': result = calcFirstOperand + second; break;
+                case '-': result = calcFirstOperand - second; break;
+                case '*': result = calcFirstOperand * second; break;
+                case '/': result = calcFirstOperand / second; break;
+                case '^': result = Math.pow(calcFirstOperand, second); break;
+                default: return;
+              }
+              calcValue = result.toString();
+            }
+            calcOperator = '^';
+            calcFirstOperand = parseFloat(calcValue);
+            waitingForSecond = true;
+          } else if (text === '=') {
+            if (calcOperator && calcFirstOperand !== null) {
+              const second = parseFloat(calcValue);
+              let result;
+              switch (calcOperator) {
+                case '+': result = calcFirstOperand + second; break;
+                case '-': result = calcFirstOperand - second; break;
+                case '*': result = calcFirstOperand * second; break;
+                case '/': result = calcFirstOperand / second; break;
+                case '^': result = Math.pow(calcFirstOperand, second); break;
+                default: return;
+              }
+              calcValue = result.toString();
+              calcOperator = null;
+              calcFirstOperand = null;
+              waitingForSecond = false;
+            }
+          } else if (['+', '-', '*', '/'].includes(text)) {
+            if (calcOperator && !waitingForSecond) {
+              const second = parseFloat(calcValue);
+              let result;
+              switch (calcOperator) {
+                case '+': result = calcFirstOperand + second; break;
+                case '-': result = calcFirstOperand - second; break;
+                case '*': result = calcFirstOperand * second; break;
+                case '/': result = calcFirstOperand / second; break;
+                case '^': result = Math.pow(calcFirstOperand, second); break;
+                default: return;
+              }
+              calcValue = result.toString();
+            }
+            calcOperator = text;
+            calcFirstOperand = parseFloat(calcValue);
+            waitingForSecond = true;
+          } else {
+            if (waitingForSecond) {
+              calcValue = text;
+              waitingForSecond = false;
+            } else {
+              if (calcValue === '0' && text !== '.') calcValue = text;
+              else calcValue += text;
+            }
+          }
+          calcDisplay.value = calcValue;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
